@@ -663,82 +663,42 @@ def build_skeleton_prompt_payload(
 
 def mock_skeleton_proposals(payload: dict[str, Any], proposals_per_iter: int) -> list[SkeletonProposal]:
     dataset_name = str(payload.get("dataset_name") or "swissmetro")
-    if dataset_name in {"energy_california", "energy_us_multi"}:
+    if dataset_name == "drug":
         rows = [
             SkeletonProposal(
-                proposal_id="skel_state_price_axis",
+                proposal_id="skel_drug_quality_regular",
                 num_classes=3,
-                membership_vars=["state"],
-                utility_backbone=[
-                    {"alternative": "GENERIC", "variable": "__GENERIC_USD__", "scope": "all_classes"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_REN__", "scope": "class_1"},
-                ],
-                target_error_flows=["PLAN_A->PLAN_B", "PLAN_B->PLAN_A"],
-                rationale="Use state to split price-sensitive and greener electricity-plan preferences.",
-                source="mock",
-            ),
-            SkeletonProposal(
-                proposal_id="skel_state_nuclear_mix",
-                num_classes=4,
-                membership_vars=["state"],
-                utility_backbone=[
-                    {"alternative": "GENERIC", "variable": "__GENERIC_NUC__", "scope": "class_0"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_GAS__", "scope": "class_2"},
-                ],
-                target_error_flows=["PLAN_A->PLAN_B", "PLAN_B->PLAN_A"],
-                rationale="Probe a richer split between nuclear-sensitive, gas-sensitive, and renewable-oriented households.",
-                source="mock",
-            ),
-            SkeletonProposal(
-                proposal_id="skel_state_price_simple",
-                num_classes=3,
-                membership_vars=["state"],
-                utility_backbone=[
-                    {"alternative": "GENERIC", "variable": "__GENERIC_USD__", "scope": "all_classes"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_MDL__", "scope": "class_0"},
-                ],
-                target_error_flows=["PLAN_A->PLAN_B"],
-                rationale="Keep the backbone compact while testing state-linked price and medium-load sensitivity.",
-                source="mock",
-            ),
-        ]
-        return rows[:proposals_per_iter]
-    if dataset_name == "stoves":
-        rows = [
-            SkeletonProposal(
-                proposal_id="skel_stove_status_quo_axis",
-                num_classes=3,
-                membership_vars=["mostpatient", "total_exp"],
-                utility_backbone=[
-                    {"alternative": "GENERIC", "variable": "__GENERIC_TRAD__", "scope": "all_classes"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_PRICE__", "scope": "class_1"},
-                ],
-                target_error_flows=["ALT1->ALT3", "ALT2->ALT3"],
-                rationale="Separate status-quo inertia from affordability-driven improved-stove adoption.",
-                source="mock",
-            ),
-            SkeletonProposal(
-                proposal_id="skel_stove_smoke_axis",
-                num_classes=4,
-                membership_vars=["female_hh", "mostpatient", "mostrisk"],
-                utility_backbone=[
-                    {"alternative": "GENERIC", "variable": "__GENERIC_SMOKE__", "scope": "class_0"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_TRAD__", "scope": "class_2"},
-                ],
-                target_error_flows=["ALT1->ALT3", "ALT2->ALT3"],
-                rationale="Probe a richer split between smoke-sensitive households and traditional-stove loyalists.",
-                source="mock",
-            ),
-            SkeletonProposal(
-                proposal_id="skel_stove_price_simple",
-                num_classes=3,
-                membership_vars=["total_exp", "educhh"],
+                membership_vars=["attitude_quality", "regular_user"],
                 utility_backbone=[
                     {"alternative": "GENERIC", "variable": "__GENERIC_PRICE__", "scope": "all_classes"},
-                    {"alternative": "GENERIC", "variable": "__GENERIC_FUEL__", "scope": "class_0"},
+                    {"alternative": "GENERIC", "variable": "__GENERIC_DOUBLE_X_REGULAR_USER__", "scope": "class_1"},
                 ],
-                target_error_flows=["ALT1->ALT3"],
-                rationale="Keep the backbone compact while testing expenditure-linked price and fuel tradeoffs.",
+                target_error_flows=["ALT1->ALT2", "ALT3->ALT4"],
+                rationale="Separate premium-versus-value preference segments with quality attitude and regular usage.",
+                source="mock",
+            ),
+            SkeletonProposal(
+                proposal_id="skel_drug_patent_brand",
+                num_classes=4,
+                membership_vars=["attitude_patent", "over_50"],
+                utility_backbone=[
+                    {"alternative": "GENERIC", "variable": "__GENERIC_BRAND_ARTEMIS__", "scope": "class_0"},
+                    {"alternative": "GENERIC", "variable": "__GENERIC_BRAND_NOVUM__", "scope": "class_1"},
+                ],
+                target_error_flows=["ALT1->ALT2"],
+                rationale="Probe a richer split between brand-oriented respondents and more price-sensitive buyers.",
+                source="mock",
+            ),
+            SkeletonProposal(
+                proposal_id="skel_drug_pairwise_advantage",
+                num_classes=3,
+                membership_vars=["attitude_ingredients", "attitude_dominance"],
+                utility_backbone=[
+                    {"alternative": "GENERIC", "variable": "__GENERIC_PAIR_PRICE_ADV__", "scope": "all_classes"},
+                    {"alternative": "GENERIC", "variable": "__GENERIC_PAIR_SIDE_EFFECTS_ADV__", "scope": "class_0"},
+                ],
+                target_error_flows=["ALT3->ALT4"],
+                rationale="Keep the backbone compact while testing pairwise price and side-effect comparisons.",
                 source="mock",
             ),
         ]

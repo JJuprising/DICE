@@ -60,66 +60,6 @@ VACCINE_PROFILE: dict[str, Any] = {
 }
 
 
-FISH_PROFILE: dict[str, Any] = {
-    "name": "fish",
-    "domain_text": "fish product latent-class choice models",
-    "alternatives": ["ALT1", "ALT2", "NO_CHOICE"],
-    "alternative_tokens": ["ALT1", "ALT2", "NO_CHOICE", "GENERIC"],
-    "membership_candidates": [
-        "age",
-        "female",
-        "CETSCALE",
-        "sust_concern",
-        "high_cons",
-        "high_income",
-        "degree",
-        "no_optout",
-        "CETSCALE_mean",
-        "medium_income",
-        "high_pur",
-        "low_pur",
-        "aqua",
-        "CI_Germany",
-        "CE_Germany",
-        "CE_Bangladesh",
-    ],
-    "utility_candidates": [
-        "__GENERIC_PRICE__",
-        "__GENERIC_PANGASIUS__",
-        "__GENERIC_BANGLADESH__",
-        "__GENERIC_GERMANY__",
-        "__GENERIC_ASC__",
-        "__GENERIC_NATURLAND__",
-        "__GENERIC_BRAND__",
-        "__GENERIC_FAIRLABEL__",
-        "__NO_CHOICE_OPT_OUT__",
-    ],
-}
-
-
-CAR_PROFILE: dict[str, Any] = {
-    "name": "car",
-    "domain_text": "vehicle choice latent-class models",
-    "alternatives": ["ALT1", "ALT2", "ALT3", "ALT4", "ALT5", "ALT6"],
-    "alternative_tokens": ["ALT1", "ALT2", "ALT3", "ALT4", "ALT5", "ALT6", "GENERIC"],
-    "membership_candidates": ["college", "hsg2", "coml5"],
-    "utility_candidates": [
-        "__GENERIC_PRICE__",
-        "__GENERIC_SPEED__",
-        "__GENERIC_POLLUTION__",
-        "__GENERIC_SIZE__",
-        "__GENERIC_TYPE_SPORTUV__",
-        "__GENERIC_TYPE_SPORTCAR__",
-        "__GENERIC_TYPE_STWAGON__",
-        "__GENERIC_TYPE_TRUCK__",
-        "__GENERIC_TYPE_VAN__",
-        "__GENERIC_FUEL_METHANOL__",
-        "__GENERIC_FUEL_CNG__",
-        "__GENERIC_FUEL_ELECTRIC__",
-    ],
-}
-
-
 DRUG_PROFILE: dict[str, Any] = {
     "name": "drug",
     "domain_text": "over-the-counter painkiller choice latent-class models",
@@ -203,98 +143,10 @@ DRUG_PROFILE: dict[str, Any] = {
 }
 
 
-ENERGY_CALIFORNIA_PROFILE: dict[str, Any] = {
-    "name": "energy_california",
-    "domain_text": "household electricity plan latent-class choice models",
-    "alternatives": ["PLAN_A", "PLAN_B"],
-    "alternative_tokens": ["PLAN_A", "PLAN_B", "GENERIC"],
-    "membership_candidates": ["state"],
-    "utility_candidates": [
-        "__GENERIC_USD__",
-        "__GENERIC_GAS__",
-        "__GENERIC_NUC__",
-        "__GENERIC_REN__",
-        "__GENERIC_MDL__",
-        "__GENERIC_MDH__",
-    ],
-}
-
-
-ENERGY_US_MULTI_PROFILE: dict[str, Any] = {
-    "name": "energy_us_multi",
-    "domain_text": "household electricity plan latent-class choice models across U.S. states",
-    "alternatives": ["PLAN_A", "PLAN_B"],
-    "alternative_tokens": ["PLAN_A", "PLAN_B", "GENERIC"],
-    "membership_candidates": ["state"],
-    "utility_candidates": [
-        "__GENERIC_USD__",
-        "__GENERIC_GAS__",
-        "__GENERIC_NUC__",
-        "__GENERIC_REN__",
-        "__GENERIC_MDL__",
-        "__GENERIC_MDH__",
-    ],
-}
-
-
-STOVES_PROFILE: dict[str, Any] = {
-    "name": "stoves",
-    "domain_text": "improved cookstove latent-class choice models",
-    "alternatives": ["ALT1", "ALT2", "ALT3"],
-    "alternative_tokens": ["ALT1", "ALT2", "ALT3", "GENERIC"],
-    "flow_semantics": {
-        "slot_note": (
-            "ALT1 and ALT2 are improved stove offers, while ALT3 is the traditional stove/status-quo option."
-        ),
-        "primary_confusion": (
-            "ALT1->ALT3 usually means the first improved stove fails to overcome status-quo pull."
-        ),
-        "secondary_confusion": (
-            "ALT2->ALT3 usually means the second improved stove also loses to the traditional option."
-        ),
-        "competition_axes": [
-            "purchase price versus status-quo inertia",
-            "fuel savings versus adoption friction",
-            "smoke reduction versus familiarity",
-            "pot compatibility and cooking convenience",
-            "heterogeneity by expenditure, patience, and risk attitude",
-        ],
-    },
-    "membership_candidates": [
-        "total_exp",
-        "female_hh",
-        "educhh",
-        "mostpatient",
-        "mostrisk",
-    ],
-    "utility_candidates": [
-        "__GENERIC_PRICE__",
-        "__GENERIC_FUEL__",
-        "__GENERIC_SMOKE__",
-        "__GENERIC_POTS__",
-        "__GENERIC_TRAD__",
-        "__GENERIC_PRICE_X_TOTAL_EXP__",
-        "__GENERIC_SMOKE_X_FEMALE_HH__",
-        "__GENERIC_TRAD_X_MOSTPATIENT__",
-        "__GENERIC_FUEL_X_MOSTRISK__",
-    ],
-}
-
-
 def get_dataset_profile(name: str) -> dict[str, Any]:
     key = (name or "swissmetro").strip().lower()
-    if key in {"energy_us_multi", "energy-us-multi", "energy_multi_us"}:
-        return dict(ENERGY_US_MULTI_PROFILE)
-    if key in {"energy_california", "energy-ca", "energy_ca"}:
-        return dict(ENERGY_CALIFORNIA_PROFILE)
     if key == "drug":
         return dict(DRUG_PROFILE)
-    if key == "stoves":
-        return dict(STOVES_PROFILE)
-    if key == "car":
-        return dict(CAR_PROFILE)
-    if key == "fish":
-        return dict(FISH_PROFILE)
     if key == "vaccine":
         return dict(VACCINE_PROFILE)
     return dict(SWISSMETRO_PROFILE)
